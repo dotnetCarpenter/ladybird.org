@@ -1,10 +1,16 @@
 import { defineConfig } from "astro/config";
+import tailwindcss from "@tailwindcss/vite";
+// import typography from "@tailwindcss/typography";
+// import forms from "@tailwindcss/forms";
 import sitemap from "@astrojs/sitemap";
 
 import mdx from "@astrojs/mdx";
 
 // https://astro.build/config
 export default defineConfig({
+  vite: {
+    plugins: [tailwindcss(), /*typography(), forms()*/],
+  },
   site: "https://ladybird.org",
   integrations: [sitemap(), mdx()],
   // Special case the initial posts from before the astro transition.
